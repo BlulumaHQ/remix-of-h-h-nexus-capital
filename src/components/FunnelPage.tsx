@@ -1,8 +1,8 @@
 import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { useLanguage } from "@/context/LanguageContext";
-import { ArrowDown, CheckCircle2, Globe, ArrowRight } from "lucide-react";
-import heroImage from "@/assets/hero-skyline.jpg";
+import { CheckCircle2, Globe, ArrowRight } from "lucide-react";
+import HeroSplit from "@/components/HeroSplit";
 import hsinFramingLogo from "@/assets/brands/hsin_framing_logo.png";
 import cambridgeArtLogo from "@/assets/brands/cambridge_art_logo.png";
 import hsinEventsLogo from "@/assets/brands/hsin_events_logo.png";
@@ -97,33 +97,8 @@ const FunnelPage = () => {
   return (
     <div className="funnel-flow">
 
-      {/* ═══ 1. HOOK — Full-screen hero ═══ */}
-      <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
-        <div className="absolute inset-0 bg-cover bg-center bg-no-repeat" style={{ backgroundImage: `url(${heroImage})` }} />
-        <div className="absolute inset-0 bg-primary/60" />
-        <div className="relative z-10 text-center px-6 max-w-4xl mx-auto">
-          <p className="label-uppercase mb-4 text-secondary">
-            {t("Family Office & Cultural Capital Platform", "家族辦公室與文化資本平台")}
-          </p>
-          <h1 className="font-display text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-semibold text-primary-foreground leading-[0.95] tracking-tight mb-6" style={{ textWrap: "balance" as any }}>
-            {lang === "en" ? (
-              <>Connecting Capital, Culture, and <span className="text-secondary">Long-Term Value</span></>
-            ) : (
-              <>連結資本、文化與<span className="text-secondary">長期價值</span></>
-            )}
-          </h1>
-          <p className="text-primary-foreground/70 text-lg md:text-xl max-w-2xl mx-auto mb-10 font-body leading-relaxed">
-            {t(
-              "HH Nexus Capital operates as a family-backed capital platform focused on long-term value creation across culture, craftsmanship, lifestyle, and strategic partnerships.",
-              "衡寰資本作為家族支持的資本平台運營，專注於文化、工藝、生活方式和戰略合作夥伴關係的長期價值創造。"
-            )}
-          </p>
-          <CTAButton large />
-          <div className="mt-16 animate-bounce">
-            <ArrowDown className="mx-auto text-secondary/60" size={28} />
-          </div>
-        </div>
-      </section>
+      {/* ═══ 1. HOOK — Hero工廠 H04 split-screen slider ═══ */}
+      <HeroSplit />
 
       {/* ═══ 2. PROBLEM — Pain point ═══ */}
       <section className="bg-background py-20 md:py-28">
