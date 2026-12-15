@@ -8,9 +8,9 @@ import framing from "@/assets/portfolio-framing.jpg";
 import city from "@/assets/insights-city.jpg";
 
 // Hero工廠 H04 Split Screen. The transparent header (64px) floats over the stage, so the stage
-// includes it: mobile = 64 + min(560, 100svh - 64 - 120); desktop 80svh max 750; laptop keeps the next section peeking.
+// includes it (+64 on every target): phone max(440, min(560, 100svh-184)), tablet min(70svh, 640), desktop min(80svh, 750), laptop also <= 100svh-128 so the next section peeks.
 const HERO_H =
-  "h-[max(500px,min(624px,calc(100svh-120px)))] md:h-[min(72svh,660px)] lg:h-[max(540px,min(80svh,750px,calc(100svh-110px)))]";
+  "h-[max(504px,min(624px,calc(100svh-120px)))] md:h-[calc(min(70svh,640px)+64px)] lg:h-[max(524px,min(calc(80svh+64px),814px,calc(100svh-64px)))]";
 
 const scrollToContact = () => document.getElementById("final-cta")?.scrollIntoView({ behavior: "smooth" });
 
@@ -71,7 +71,7 @@ const hubs = [
 function DesignedSlide({ children }: { children: ReactNode }) {
   const { lang } = useLanguage();
   return (
-    <div className="section-container relative grid h-full items-center gap-10 pt-16 lg:grid-cols-[1.25fr_0.75fr]">
+    <div className="section-container relative grid h-full items-center gap-10 pb-16 pt-16 lg:grid-cols-[1.25fr_0.75fr]">
       {children}
       <ul data-hero-in className="hidden border-l border-secondary/50 pl-8 lg:block">
         {hubs.map((h) => (
@@ -95,11 +95,11 @@ const HeroSplit = () => {
         kind: "designed", canvas: "dots", reveal: "fade", textFx: "lines",
         content: (
           <DesignedSlide>
-            <div className="max-w-[640px] pb-10 lg:pb-0">
+            <div className="max-w-[640px]">
               <p data-hero-in className="label-uppercase mb-5">{t("Family Office & Cultural Capital Platform", "家族辦公室與文化資本平台")}</p>
               <h1
                 data-hero-title
-                className="font-display text-[clamp(40px,6vw,88px)] font-semibold leading-[0.98] tracking-tight text-primary-foreground"
+                className="font-display text-[clamp(40px,6vw,88px)] font-semibold leading-[0.98] tracking-tight text-primary-foreground [@media(max-height:900px)]:text-[clamp(38px,5vw,72px)]"
               >
                 {en ? <>Connecting Capital, Culture, and <span className="text-secondary">Long-Term Value</span></> : <>連結資本、文化<br />與<span className="text-secondary">長期價值</span></>}
               </h1>
