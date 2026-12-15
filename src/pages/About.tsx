@@ -1,7 +1,7 @@
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { useLanguage } from "@/context/LanguageContext";
-import heroImage from "@/assets/hero-skyline.jpg";
+import heroImage from "@/assets/vancouver-skyline-blue-hour.webp";
 
 const About = () => {
   const { lang, t } = useLanguage();

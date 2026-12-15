@@ -7,7 +7,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
 import { useLanguage } from "@/context/LanguageContext";
-import heroImage from "@/assets/hero-skyline.jpg";
+import heroImage from "@/assets/vancouver-skyline-blue-hour.webp";
 
 const inquiryTypesEn = [
   "Investment Inquiry",

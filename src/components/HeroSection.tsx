@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { useLanguage } from "@/context/LanguageContext";
-import heroImage from "@/assets/hero-skyline.jpg";
+import heroImage from "@/assets/vancouver-skyline-blue-hour.webp";
 
 const HeroSection = () => {
   const { lang, t } = useLanguage();

@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { useLanguage } from "@/context/LanguageContext";
-import heroImage from "@/assets/hero-skyline.jpg";
+import heroImage from "@/assets/vancouver-skyline-blue-hour.webp";
 import hsinFramingLogo from "@/assets/brands/hsin_framing_logo.png";
 import cambridgeArtLogo from "@/assets/brands/cambridge_art_logo.png";
 import hsinEventsLogo from "@/assets/brands/hsin_events_logo.png";

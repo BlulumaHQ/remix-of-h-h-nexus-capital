@@ -2,7 +2,7 @@ import { useState } from "react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { useLanguage } from "@/context/LanguageContext";
-import heroImage from "@/assets/hero-skyline.jpg";
+import heroImage from "@/assets/vancouver-skyline-blue-hour.webp";
 
 const categoriesEn = ["All", "AI & Technology", "Consumer", "Creative Economy", "Innovation"] as const;
 const categoriesZh = ["全部", "AI 與科技", "消費", "創意經濟", "創新"] as const;
