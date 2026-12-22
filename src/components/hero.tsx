@@ -21,7 +21,7 @@ const SLIDES: Slide[] = [
   {
     key: "frame", reveal: "none", fx: "tracking",
     idx: { en: "The platform", zh: "平台" },
-    eyebrow: { en: "HH Nexus Capital · Vancouver", zh: "衡寰資本 · 溫哥華" },
+    eyebrow: { en: "Family office · Vancouver", zh: "家族辦公室 · 溫哥華" },
     title: [{ en: "Connecting capital,", zh: "連結資本、" }, { en: "culture and", zh: "文化與" }, { en: "long-term value", zh: "長期價值" }],
     body: { en: "A family office and cultural capital platform. Patient capital for craftsmanship, creative industries, lifestyle and strategic partnerships.", zh: "家族辦公室與文化資本平台。以耐心資本投資工藝、創意產業、生活方式與戰略合作。" },
     plate: { en: "HH Nexus Capital · the mark, pressed in gold", zh: "衡寰資本 · 金色壓印標誌" },
@@ -184,13 +184,13 @@ export function Hero() {
               return (
                 <div key={s.key} ref={(el) => { refs.current[i] = el; }} className={`hs flex flex-col justify-start lg:justify-center lg:pb-[72px] ${i === cur ? "on" : ""}`} aria-hidden={i !== cur} role="group" aria-roledescription="slide" aria-label={`${i + 1} / ${SLIDES.length}`}
                   onPointerEnter={() => setHold(true)} onPointerLeave={() => setHold(false)}>
-                  <p data-in className="label text-gilt max-md:hidden">{t(s.eyebrow)}</p>
+                  <p data-in className="label text-gilt max-md:text-[13px] max-md:tracking-[0.16em]">{t(s.eyebrow)}</p>
                   <H data-title className="mt-1 text-[clamp(25px,7vw,32px)] text-plaster md:mt-4 md:text-[42px] lg:text-[min(44px,5.2svh)] xl:text-[min(52px,5.8svh)]">
                     {s.title.map((l, k) => (
                       <span key={k} className="tx-line"><span data-l className={`block ${k === s.title.length - 1 ? "text-gilt-l" : ""}`}>{t(l)}</span></span>
                     ))}
                   </H>
-                  <p data-in className="mt-4 max-w-[44ch] text-[17px] leading-[1.6] text-ash max-lg:hidden [@media(max-height:800px)]:hidden">{t(s.body)}</p>
+                  <p data-in className="mt-4 max-w-[44ch] text-[17px] leading-[1.6] text-ash max-lg:hidden [@media(max-height:740px)]:hidden">{t(s.body)}</p>
                   <div data-in className="mt-4 flex flex-wrap gap-3 md:mt-7">{s.ctas(t)}</div>
                 </div>
               );

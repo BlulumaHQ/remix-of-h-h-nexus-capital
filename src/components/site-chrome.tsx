@@ -5,7 +5,7 @@ import { PREVIEW_OWNER } from "@/lib/preview";
 import { FACTS, MENU } from "@/lib/facts";
 import { useLang, LangProvider } from "@/lib/i18n";
 import { FakeLink } from "@/components/fake-link";
-import { Logo, Mark, Wordmark } from "@/components/logo";
+import { Logo, Mark } from "@/components/logo";
 import { MARK } from "@/lib/logo-paths";
 
 function LangSwitch() {
@@ -56,6 +56,7 @@ export function SiteHeader() {
             {MENU.slice(3, 5).map((m) => <FakeLink key={m.href} href={m.href} className={item}>{t(m.label)}</FakeLink>)}
           </nav>
           <LangSwitch />
+          <a href="#contact" className="btn btn-gilt !min-h-[44px] !px-5 !text-[15px] max-xl:hidden">{t({ en: "Contact", zh: "聯絡" })}</a>
           <button
             className="grid h-11 w-11 place-items-center rounded-full xl:hidden"
             aria-label={open ? t({ en: "Close menu", zh: "關閉選單" }) : t({ en: "Open menu", zh: "開啟選單" })}
@@ -136,10 +137,6 @@ export function SiteFooter() {
             <p>{t(FACTS.hq)}</p>
             <p className="mt-4 text-ash">{t(FACTS.kind)}</p>
           </div>
-        </div>
-        {/* an empty gilt frame hung on the footer wall, the wordmark inside */}
-        <div className="pointer-events-none absolute -right-[6%] bottom-[24px] hidden w-[40%] max-w-[620px] opacity-[0.16] lg:block" aria-hidden="true">
-          <div className="border-[22px] border-gilt p-[8%]"><Wordmark color="#C8A45A" className="h-auto w-full" /></div>
         </div>
       </div>
       <div className="relative z-10 border-t border-plaster/12">
